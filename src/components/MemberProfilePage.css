@@ -1,0 +1,498 @@
+/* ==========================================================================
+   Meridian / EO Platinum Bridge — Member Profile
+   Design language: "Aperture Grid"
+   Panels behave like camera aperture blades — the focused panel widens,
+   the other two ease back, echoing how a directory profile should let one
+   fact (the face, the story, the way to reach them) take the light at a time.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg: #E9EAED;
+    --bg-grain: #DEE1E6;
+    --panel: #FFFFFF;
+    --ink: #12151B;
+    --ink-soft: #565C68;
+    --ink-faint: #8A909C;
+    --platinum: #C7CCD4;
+    --platinum-line: #DADEE3;
+    --sapphire: #1E3A5F;
+    --sapphire-deep: #10233B;
+    --brass: #A9895B;
+    --success: #2F7A57;
+
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 9px;
+
+    --ease: cubic-bezier(.22, .61, .16, 1);
+    --dur: 600ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --dur: 0ms;
+    }
+}
+
+.mp-root {
+    min-height: 100vh;
+    background:
+        radial-gradient(1200px 480px at 12% -10%, #F2F3F5 0%, transparent 60%),
+        var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* ---------- Header ---------- */
+.mp-header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 18px 40px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--platinum-line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.mp-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: .01em;
+    white-space: nowrap;
+}
+
+.mp-brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: conic-gradient(from 210deg, var(--sapphire), var(--brass), var(--sapphire));
+    flex-shrink: 0;
+}
+
+.mp-brand-name {
+    font-size: 16.5px;
+    line-height: 1.05;
+}
+
+.mp-brand-sub {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.mp-search {
+    flex: 1;
+    max-width: 480px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--platinum-line);
+    border-radius: 999px;
+    color: var(--ink-faint);
+    font-size: 13.5px;
+    background: #FBFBFC;
+}
+
+.mp-nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+}
+
+.mp-nav a {
+    color: inherit;
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: color .2s var(--ease), border-color .2s var(--ease);
+}
+
+.mp-nav a:hover,
+.mp-nav a:focus-visible {
+    color: var(--ink);
+    border-color: var(--brass);
+}
+
+.mp-nav .mp-signout {
+    border: 1px solid var(--platinum-line);
+    border-radius: 999px;
+    padding: 7px 16px;
+    color: var(--ink);
+}
+
+/* ---------- Page shell ---------- */
+.mp-main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 56px 40px 96px;
+}
+
+.mp-crumb {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 14px;
+}
+
+/* ---------- Aperture grid ---------- */
+.mp-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
+    min-height: 560px;
+}
+
+.mp-panel {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--panel);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--platinum-line);
+    box-shadow: 0 1px 2px rgba(18, 21, 27, .03);
+    overflow: hidden;
+    transition:
+        flex-grow var(--dur) var(--ease),
+        transform var(--dur) var(--ease),
+        box-shadow var(--dur) var(--ease),
+        filter var(--dur) var(--ease);
+    opacity: 0;
+    transform: translateY(14px);
+    animation: mpRise 700ms var(--ease) forwards;
+}
+
+.mp-panel:nth-child(1) {
+    animation-delay: 60ms;
+}
+
+.mp-panel:nth-child(2) {
+    animation-delay: 160ms;
+}
+
+.mp-panel:nth-child(3) {
+    animation-delay: 260ms;
+}
+
+@keyframes mpRise {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* focused panel */
+.mp-panel.is-active {
+    flex-grow: 2.35;
+    transform: translateY(-4px) scale(1.005);
+    box-shadow: 0 26px 60px -20px rgba(16, 35, 59, .28), 0 2px 0 var(--brass);
+    z-index: 2;
+}
+
+/* the other two, while someone is focused */
+.mp-grid.has-focus .mp-panel:not(.is-active) {
+    flex-grow: 0.62;
+    filter: saturate(.75) brightness(.97);
+    transform: translateY(2px) scale(.985);
+}
+
+@media (hover:none) {
+    .mp-grid.has-focus .mp-panel:not(.is-active) {
+        filter: none;
+        transform: none;
+    }
+
+    .mp-panel.is-active {
+        transform: none;
+    }
+}
+
+.mp-panel-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* focus ring for keyboard users */
+.mp-panel:focus-visible {
+    outline: 2px solid var(--sapphire);
+    outline-offset: 3px;
+}
+
+/* ---------- Image panel ---------- */
+.mp-image-panel .mp-panel-inner {
+    position: relative;
+}
+
+.mp-image-panel img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    display: block;
+    transition: transform 900ms var(--ease);
+    transform: scale(1.06);
+}
+
+.mp-panel.is-active .mp-image-panel-img,
+.mp-image-panel.is-active img {
+    transform: scale(1);
+}
+
+.mp-image-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 20px;
+    background: linear-gradient(0deg, rgba(16, 23, 35, .72), transparent);
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.mp-panel.is-active .mp-image-caption {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Info panel ---------- */
+.mp-info-panel .mp-panel-inner {
+    padding: 30px 30px 26px;
+}
+
+.mp-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 10px;
+}
+
+.mp-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.08;
+    margin: 0 0 6px;
+    letter-spacing: -.01em;
+}
+
+.mp-role {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.mp-desc {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.65;
+    max-width: 62ch;
+    margin: 0 0 16px;
+}
+
+.mp-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--sapphire-deep);
+    padding-left: 14px;
+    border-left: 2px solid var(--brass);
+    margin: 0 0 26px;
+}
+
+.mp-section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+}
+
+.mp-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.mp-chip {
+    font-size: 12.5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--platinum-line);
+    color: var(--ink);
+    background: #FBFBFC;
+    white-space: nowrap;
+}
+
+.mp-chip--tag {
+    color: var(--sapphire-deep);
+    background: #F1F5F9;
+    border-color: #E1E8F0;
+}
+
+/* ---------- Contact panel ---------- */
+.mp-contact-panel {
+    max-width: 360px;
+}
+
+.mp-contact-panel .mp-panel-inner {
+    padding: 26px 24px;
+}
+
+.mp-contact-title {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    margin: 0 0 2px;
+}
+
+.mp-contact-sub {
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-bottom: 18px;
+}
+
+.mp-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mp-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid var(--platinum-line);
+    border-radius: var(--radius-sm);
+    background: #FBFBFC;
+    cursor: pointer;
+    transition: border-color .2s var(--ease), background .2s var(--ease), transform .2s var(--ease);
+    font-family: inherit;
+    color: inherit;
+}
+
+.mp-contact-row:hover,
+.mp-contact-row:focus-visible {
+    border-color: var(--brass);
+    background: #FFF;
+    transform: translateX(2px);
+}
+
+.mp-contact-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sapphire-deep);
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.mp-contact-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.mp-contact-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+}
+
+.mp-contact-value {
+    font-size: 13.5px;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+}
+
+.mp-copy-state {
+    font-size: 11px;
+    color: var(--ink-faint);
+    flex-shrink: 0;
+    transition: color .2s var(--ease);
+}
+
+.mp-copy-state.is-copied {
+    color: var(--success);
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .mp-header {
+        padding: 14px 18px;
+        gap: 14px;
+    }
+
+    .mp-search {
+        display: none;
+    }
+
+    .mp-nav {
+        gap: 14px;
+        font-size: 12.5px;
+    }
+
+    .mp-main {
+        padding: 30px 18px 60px;
+    }
+
+    .mp-grid {
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .mp-panel,
+    .mp-panel.is-active {
+        flex-grow: 0 !important;
+        transform: none !important;
+    }
+
+    .mp-grid.has-focus .mp-panel:not(.is-active) {
+        filter: none;
+        transform: none;
+    }
+
+    .mp-contact-panel {
+        max-width: none;
+    }
+
+    .mp-image-panel img {
+        min-height: 220px;
+        transform: none;
+    }
+}
