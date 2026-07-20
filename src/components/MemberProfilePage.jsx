@@ -1,9 +1,10 @@
-import React, { useState, useCallback } from 'react';
-import Header from './Header.jsx';
-import ProfileImagePanel from './ProfileImagePanel.jsx';
-import ProfileInfoPanel from './ProfileInfoPanel.jsx';
-import ProfileContactPanel from './ProfileContactPanel.jsx';
-import './MemberProfilePage.css';
+import React, { useState, useCallback } from "react";
+import Header from "./Header.jsx";
+import ProfileImagePanel from "./ProfileImagePanel.jsx";
+import ProfileInfoPanel from "./ProfileInfoPanel.jsx";
+import ProfileContactPanel from "./ProfileContactPanel.jsx";
+import ProfileGalleryPanel from "./ProfileGalleryPanel.jsx";
+import "./MemberProfilePage.css";
 
 /**
  * MemberProfilePage
@@ -17,43 +18,48 @@ import './MemberProfilePage.css';
  *     category, name, personName, role, description, quote,
  *     services: string[], tags: string[],
  *     image: { src, alt, caption },
+ *     gallery: { src, alt, caption }[],
  *     contact: { location, phone, email, website, instagram, linkedin }
  *   }
  */
 export default function MemberProfilePage({ member }) {
-    const [focused, setFocused] = useState(null); // 'image' | 'info' | 'contact' | null
+  const [focused, setFocused] = useState(null); // 'image' | 'info' | 'contact' | null
 
-    const onFocusChange = useCallback((panel) => setFocused(panel), []);
+  const onFocusChange = useCallback((panel) => setFocused(panel), []);
 
-    return (
-        <div className="mp-root">
-            <Header />
+  return (
+    <div className="mp-root">
+      <Header />
 
-            <main className="mp-main">
-                <p className="mp-crumb">Directory / {member.category}</p>
+      <main className="mp-main">
+        <p className="mp-crumb">Directory / {member.category}</p>
 
-                <div className={`mp-grid${focused ? ' has-focus' : ''}`}>
-                    <ProfileImagePanel
-                        src={member.image.src}
-                        alt={member.image.alt}
-                        caption={member.image.caption}
-                        isActive={focused === 'image'}
-                        onFocusChange={onFocusChange}
-                    />
+        <div className={`mp-grid${focused ? " has-focus" : ""}`}>
+          <ProfileImagePanel
+            src={member.image.src}
+            alt={member.image.alt}
+            caption={member.image.caption}
+            isActive={focused === "image"}
+            onFocusChange={onFocusChange}
+          />
 
-                    <ProfileInfoPanel
-                        data={member}
-                        isActive={focused === 'info'}
-                        onFocusChange={onFocusChange}
-                    />
+          <ProfileInfoPanel
+            data={member}
+            isActive={focused === "info"}
+            onFocusChange={onFocusChange}
+          />
 
-                    <ProfileContactPanel
-                        data={member.contact}
-                        isActive={focused === 'contact'}
-                        onFocusChange={onFocusChange}
-                    />
-                </div>
-            </main>
+          <ProfileContactPanel
+            data={member.contact}
+            isActive={focused === "contact"}
+            onFocusChange={onFocusChange}
+          />
         </div>
-    );
+
+        {member.gallery && member.gallery.length > 0 && (
+          <ProfileGalleryPanel images={member.gallery} />
+        )}
+      </main>
+    </div>
+  );
 }
