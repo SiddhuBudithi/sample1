@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import Header from "./Header.jsx";
 import ProfileImagePanel from "./ProfileImagePanel.jsx";
 import ProfileInfoPanel from "./ProfileInfoPanel.jsx";
@@ -24,8 +24,36 @@ import "./MemberProfilePage.css";
  */
 export default function MemberProfilePage({ member }) {
   const [focused, setFocused] = useState(null); // 'image' | 'info' | 'contact' | null
+  const [showGalleryHint, setShowGalleryHint] = useState(false);
+  const galleryRef = useRef(null);
+  const hasGallery = Boolean(member.gallery && member.gallery.length > 0);
 
   const onFocusChange = useCallback((panel) => setFocused(panel), []);
+
+  // Let people know there's a gallery below the fold before they've
+  // scrolled far enough to see it for themselves, and hide the hint again
+  // once the gallery has actually scrolled into view.
+  useEffect(() => {
+    if (!hasGallery) {
+      setShowGalleryHint(false);
+      return undefined;
+    }
+    const el = galleryRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShowGalleryHint(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowGalleryHint(!entry.isIntersecting),
+      { threshold: 0.12 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasGallery]);
+
+  const scrollToGallery = useCallback(() => {
+    galleryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
 
   return (
     <div className="mp-root">
@@ -56,10 +84,35 @@ export default function MemberProfilePage({ member }) {
           />
         </div>
 
-        {member.gallery && member.gallery.length > 0 && (
-          <ProfileGalleryPanel images={member.gallery} />
+        {hasGallery && (
+          <ProfileGalleryPanel ref={galleryRef} images={member.gallery} />
         )}
       </main>
+
+      {hasGallery && (
+        <button
+          type="button"
+          className={`mp-gallery-hint${showGalleryHint ? " is-visible" : ""}`}
+          onClick={scrollToGallery}
+          aria-label="Scroll to gallery"
+          tabIndex={showGalleryHint ? 0 : -1}
+        >
+          <span>Gallery</span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }

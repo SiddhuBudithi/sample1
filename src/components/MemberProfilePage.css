@@ -6,31 +6,46 @@
    fact (the face, the story, the way to reach them) take the light at a time.
    The gallery below extends the same optics metaphor: images rack focus
    through a shallow depth of field instead of sliding past on a belt.
+
+   THEME: unified light palette (matches the deployed preview) — white page,
+   soft white glass cards, indigo + brass accents. Every panel (header,
+   aperture grid, contact list, gallery) draws from the same variables below.
    ========================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
 :root {
-  --ink: #12151b;
-  --ink-soft: #565c68;
-  --ink-faint: #8a909c;
-  --platinum-line: #dadee3;
+  /* text */
+  --ink: #171a21;
+  --ink-soft: #5a5f6c;
+  --ink-faint: #8b909c;
+  --platinum-line: #e4e7ed;
 
-  --sapphire: #3f6ea1;
-  --sapphire-deep: #10233b;
+  /* accents */
+  --sapphire: #5147d6;
+  --sapphire-deep: #34309e;
   --brass: #c19a63;
   --brass-deep: #8a6a3f;
-  --success: #4fae82;
+  --success: #2f9e6e;
 
   /* shared glass-card system — every panel (aperture or gallery) draws from these */
-  --glass-fill: rgba(255, 255, 255, 0.055);
-  --glass-fill-active: rgba(255, 255, 255, 0.075);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-active: rgba(255, 255, 255, 0.22);
+  --page-bg: #f6f7fa;
+  --glass-fill: #ffffff;
+  --glass-fill-active: #fdfdff;
+  --glass-border: #e7e9f0;
+  --glass-border-active: #cfd2f4;
   --glass-blur: 22px;
-  --glass-shadow: 0 20px 60px rgba(4, 6, 14, 0.35);
-  --glass-shadow-active: 0 30px 80px rgba(4, 6, 14, 0.45);
+  --glass-shadow: 0 16px 40px rgba(23, 26, 33, 0.06);
+  --glass-shadow-active: 0 26px 60px rgba(23, 26, 33, 0.1);
   --accent-line: linear-gradient(120deg, var(--brass), var(--sapphire));
+
+  /* chip variants */
+  --chip-service-bg: #eeecfc;
+  --chip-service-text: var(--sapphire-deep);
+  --chip-service-border: #dfdcf8;
+  --chip-tag-bg: #eeecfc;
+  --chip-tag-text: var(--sapphire-deep);
+  --chip-tag-border: #dfdcf8;
 
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -47,18 +62,19 @@
 }
 
 /* ---------- Page background ----------
-   A quiet, low-opacity field rather than a loud poster gradient — the
+   A quiet, near-white field rather than a loud poster gradient — the
    panels' glass should read as the brightest thing on the page. */
 .mp-root {
   /* min-height: 100vh; */
   position: relative;
   isolation: isolate;
-  background: #0b0d13;
+  overflow-x: hidden;
+  background: var(--page-bg);
   background-image: linear-gradient(
     165deg,
-    #0e1220 0%,
-    #12172a 45%,
-    #171223 100%
+    #f8f9fc 0%,
+    #f5f6fb 45%,
+    #f9f7f3 100%
   );
   background-attachment: fixed;
 }
@@ -72,7 +88,7 @@
   border-radius: 50%;
   filter: blur(160px);
   z-index: -1;
-  opacity: 0.16;
+  opacity: 0.14;
   animation: blob 22s ease-in-out infinite;
 }
 
@@ -99,12 +115,12 @@
 .mp-header {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding: 18px 40px;
-  background: rgba(255, 255, 255, 0.05);
+  gap: clamp(14px, 2.5vw, 28px);
+  padding: clamp(12px, 2vw, 18px) clamp(16px, 4vw, 40px);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(var(--glass-blur));
   border-bottom: 1px solid var(--glass-border);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 30px rgba(23, 26, 33, 0.04);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -136,9 +152,9 @@
 }
 
 .mp-brand-name {
-  font-size: 16.5px;
+  font-size: clamp(14px, 2.4vw, 16.5px);
   line-height: 1.05;
-  color: white;
+  color: var(--ink);
 }
 
 .mp-brand-sub {
@@ -147,7 +163,7 @@
   font-size: 9.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #b9bcc6;
+  color: var(--ink-faint);
 }
 
 .mp-search {
@@ -159,9 +175,9 @@
   padding: 9px 14px;
   border-radius: 999px;
   font-size: 13.5px;
-  background: rgba(255, 255, 255, 0.06);
+  background: #f1f2f6;
   border: 1px solid var(--glass-border);
-  color: #d7d9e0;
+  color: var(--ink-soft);
   backdrop-filter: blur(15px);
 }
 
@@ -171,7 +187,7 @@
   align-items: center;
   gap: 26px;
   font-size: 13.5px;
-  color: #d7d9e0;
+  color: var(--ink-soft);
 }
 
 .mp-nav a {
@@ -186,7 +202,7 @@
 
 .mp-nav a:hover,
 .mp-nav a:focus-visible {
-  color: #ffffff;
+  color: var(--ink);
   border-color: var(--brass);
 }
 
@@ -194,14 +210,15 @@
   border: 1px solid var(--platinum-line);
   border-radius: 999px;
   padding: 7px 16px;
-  color: #f2f3f5;
+  color: var(--ink);
 }
 
 /* ---------- Page shell ---------- */
 .mp-main {
   width: min(1500px, 100%);
   margin: auto;
-  padding: 70px 60px 90px;
+  padding: clamp(28px, 6vw, 70px) clamp(16px, 4.5vw, 60px)
+    clamp(50px, 7vw, 90px);
   box-sizing: border-box;
 }
 
@@ -210,7 +227,7 @@
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: var(--brass-deep);
   margin-bottom: 14px;
 }
 
@@ -271,7 +288,7 @@
 /* the other two, while someone is focused */
 .mp-grid.has-focus .mp-panel:not(.is-active) {
   flex: 0.9;
-  filter: saturate(0.75) brightness(0.97);
+  filter: saturate(0.9) brightness(0.99);
   transform: translateY(2px);
 }
 
@@ -328,7 +345,7 @@
   right: 0;
   bottom: 0;
   color: #fff;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.05));
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.02));
   padding: 30px;
   font-size: 13px;
   letter-spacing: 0.18em;
@@ -356,30 +373,31 @@
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: var(--sapphire);
   margin-bottom: 10px;
 }
 
 .mp-name {
   font-family: "Fraunces", serif;
   font-weight: 600;
-  font-size: 54px;
-  color: white;
-  line-height: 1.05;
+  font-size: clamp(30px, 5.4vw, 54px);
+  color: var(--ink);
+  line-height: 1.08;
   margin: 0 0 6px;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 
 .mp-role {
-  font-size: 18px;
-  color: #c7c9d1;
+  font-size: clamp(14.5px, 2vw, 18px);
+  color: var(--ink-soft);
   margin-bottom: 18px;
 }
 
 .mp-desc {
-  font-size: 17px;
+  font-size: clamp(14.5px, 1.7vw, 17px);
   line-height: 1.8;
-  color: #dcdde3;
+  color: var(--ink-soft);
   max-width: 62ch;
   margin: 0 0 16px;
 }
@@ -388,8 +406,8 @@
   font-family: "Fraunces", serif;
   font-style: italic;
   padding-left: 14px;
-  font-size: 24px;
-  color: white;
+  font-size: clamp(17px, 2.4vw, 24px);
+  color: var(--ink);
   border-left: 3px solid var(--brass);
   margin: 0 0 26px;
 }
@@ -414,25 +432,27 @@
   font-size: 12.5px;
   padding: 7px 13px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--glass-border);
-  color: white;
+  background: var(--chip-service-bg);
+  border: 1px solid var(--chip-service-border);
+  color: var(--chip-service-text);
   white-space: nowrap;
   transition:
     background 0.2s var(--ease),
+    color 0.2s var(--ease),
     border-color 0.2s var(--ease);
 }
 
 .mp-chip:hover {
-  background: var(--accent-line);
+  background: rgb(70, 70, 231);
   border-color: transparent;
+  color: #fff;
   cursor: pointer;
 }
 
 .mp-chip--tag {
-  color: var(--sapphire-deep);
-  background: #eef1f6;
-  border-color: #dfe4ec;
+  color: var(--chip-tag-text);
+  background: var(--chip-tag-bg);
+  border-color: var(--chip-tag-border);
 }
 
 /* ---------- Contact panel ---------- */
@@ -453,7 +473,7 @@
   font-family: "Fraunces", serif;
   font-size: 17px;
   margin: 0 0 2px;
-  color: white;
+  color: var(--ink);
 }
 
 .mp-contact-sub {
@@ -476,7 +496,7 @@
   width: 100%;
   text-align: left;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.055);
+  background: #f8f9fc;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -490,14 +510,14 @@
 
 .mp-contact-row:focus-visible {
   border-color: var(--brass);
-  background: rgba(255, 255, 255, 0.1);
+  background: #f1f2f9;
   transform: translateX(2px);
 }
 
 .mp-contact-row:hover {
-  background: rgba(255, 255, 255, 0.11);
+  background: #f1f2f9;
   transform: translateX(6px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 26px rgba(23, 26, 33, 0.06);
 }
 
 .mp-contact-icon {
@@ -507,7 +527,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent-line);
+  background: var(--sapphire);
   color: #fff;
   flex-shrink: 0;
 }
@@ -522,13 +542,13 @@
   font-size: 9.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #b9bcc6;
+  color: var(--ink-faint);
   display: block;
 }
 
 .mp-contact-value {
   font-size: 13.5px;
-  color: white;
+  color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -536,15 +556,29 @@
 }
 
 .mp-copy-state {
-  font-size: 11px;
-  color: var(--ink-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   flex-shrink: 0;
-  transition: color 0.2s var(--ease);
+  color: var(--ink-faint);
+  background: transparent;
+  border: 1px solid transparent;
+  transition:
+    color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
 }
 
 .mp-copy-state.is-copied {
-  color: var(--success);
-  font-weight: 600;
+  color: #fff;
+  background: var(--success);
+  border-color: var(--success);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 3px rgba(47, 158, 110, 0.16);
 }
 
 /* ==========================================================================
@@ -581,7 +615,7 @@
 .mp-gallery-title {
   font-family: "Fraunces", serif;
   font-size: 20px;
-  color: white;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -596,6 +630,8 @@
   position: relative;
   height: clamp(280px, 38vw, 420px);
   perspective: 1500px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
 }
 
 .mp-gallery-track {
@@ -615,8 +651,8 @@
   overflow: hidden;
   cursor: pointer;
   border: 1px solid var(--glass-border);
-  box-shadow: 0 25px 60px rgba(2, 3, 8, 0.5);
-  background: #0c0e14;
+  box-shadow: 0 20px 45px rgba(23, 26, 33, 0.14);
+  background: #eef0f5;
   transition:
     transform 650ms var(--ease),
     opacity 650ms var(--ease),
@@ -639,7 +675,7 @@
 }
 
 .mp-gallery-slide:not(.is-current):hover {
-  filter: brightness(1.08);
+  filter: brightness(1.04);
 }
 
 .mp-gallery-slide-caption {
@@ -648,7 +684,7 @@
   right: 0;
   bottom: 0;
   padding: 18px 20px;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
   color: #fff;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11.5px;
@@ -681,13 +717,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.06);
+  background: #f1f2f6;
   border: 1px solid var(--glass-border);
-  color: white;
+  color: var(--ink);
   cursor: pointer;
   flex-shrink: 0;
   transition:
     background 0.2s var(--ease),
+    color 0.2s var(--ease),
     border-color 0.2s var(--ease),
     transform 0.2s var(--ease);
 }
@@ -695,6 +732,7 @@
 .mp-gallery-arrow:hover {
   background: var(--accent-line);
   border-color: transparent;
+  color: #fff;
   transform: scale(1.06);
 }
 
@@ -715,7 +753,7 @@
   border-radius: 50%;
   padding: 0;
   border: none;
-  background: rgba(255, 255, 255, 0.25);
+  background: #d8dae2;
   cursor: pointer;
   transition:
     background 0.25s var(--ease),
@@ -723,14 +761,140 @@
 }
 
 .mp-gallery-dot.is-current {
-  width: 20px;
+  position: relative;
+  width: 22px;
   border-radius: 4px;
+  background: #e2e4ee;
+  overflow: hidden;
+}
+
+.mp-gallery-dot-fill {
+  position: absolute;
+  inset: 0;
   background: var(--accent-line);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: mpDotFill 1500ms linear forwards;
+}
+
+@keyframes mpDotFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-gallery-dot-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
 }
 
 .mp-gallery-dot:focus-visible {
   outline: 2px solid var(--sapphire);
   outline-offset: 2px;
+}
+
+/* ---------- Gallery scroll hint ----------
+   A small floating pill that tells people there's a gallery below the fold
+   before they've scrolled far enough to see it, and quietly disappears once
+   the gallery has actually entered the viewport. */
+.mp-gallery-hint {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(14px, 3vw, 24px);
+  transform: translate(-50%, 14px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-active);
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.mp-gallery-hint.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+  animation: mpHintBob 2.2s ease-in-out infinite;
+}
+
+.mp-gallery-hint svg {
+  animation: mpChevronBob 1.6s ease-in-out infinite;
+}
+
+@keyframes mpHintBob {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -4px);
+  }
+}
+
+@keyframes mpChevronBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.mp-gallery-hint:hover {
+  background: #ffffff;
+  border-color: var(--glass-border-active);
+}
+
+.mp-gallery-hint:focus-visible {
+  outline: 2px solid var(--sapphire);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-gallery-hint.is-visible,
+  .mp-gallery-hint svg {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .mp-gallery-hint {
+    padding: 8px 14px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .mp-main {
+    padding-left: clamp(16px, 3vw, 40px);
+    padding-right: clamp(16px, 3vw, 40px);
+  }
+
+  .mp-grid {
+    gap: 16px;
+  }
+
+  .mp-info-panel .mp-panel-inner {
+    padding: 24px 22px 20px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -754,13 +918,23 @@
 
   .mp-grid {
     flex-direction: column;
+    height: auto;
     min-height: 0;
   }
 
+  /* Once stacked, panels no longer share one flex row's height — each
+     must size to its own content instead of a flex-basis of 0, which
+     combined with overflow:hidden was collapsing every panel to 0px. */
   .mp-panel,
   .mp-panel.is-active {
-    flex-grow: 0 !important;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
     transform: none !important;
+  }
+
+  .mp-panel-inner {
+    height: auto;
   }
 
   .mp-grid.has-focus .mp-panel:not(.is-active) {
@@ -772,8 +946,19 @@
     max-width: none;
   }
 
+  .mp-contact-panel .mp-panel-inner {
+    height: auto;
+  }
+
+  /* object-fit:cover needs a definite box — give the image a fluid but
+     explicit height now that it can't inherit one from the grid. */
+  .mp-image-panel .mp-panel-inner {
+    height: clamp(200px, 48vw, 320px);
+  }
+
   .mp-image-panel img {
-    min-height: 220px;
+    height: 100%;
+    min-height: 200px;
     transform: none;
   }
 
@@ -787,5 +972,58 @@
 
   .mp-gallery-slide {
     width: min(72%, 420px);
+  }
+}
+
+@media (max-width: 480px) {
+  .mp-header {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .mp-brand-sub {
+    display: none;
+  }
+
+  .mp-nav {
+    gap: 10px;
+    font-size: 11.5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mp-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mp-nav .mp-signout {
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+
+  .mp-crumb {
+    font-size: 10px;
+  }
+
+  .mp-info-panel .mp-panel-inner {
+    padding: 20px 18px 18px;
+  }
+
+  .mp-contact-panel .mp-panel-inner {
+    padding: 20px 16px;
+  }
+
+  .mp-contact-row {
+    padding: 9px 10px;
+    gap: 10px;
+  }
+
+  .mp-gallery-controls {
+    gap: 14px;
+  }
+
+  .mp-gallery-arrow {
+    width: 34px;
+    height: 34px;
   }
 }
