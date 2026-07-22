@@ -217,8 +217,8 @@
 .mp-main {
   width: min(1500px, 100%);
   margin: auto;
-  padding: clamp(28px, 6vw, 70px) clamp(16px, 4.5vw, 60px)
-    clamp(50px, 7vw, 90px);
+  padding: clamp(20px, 6vw, 30px) clamp(16px, 4.5vw, 60px)
+    clamp(20px, 7vw, 20px);
   box-sizing: border-box;
 }
 
@@ -227,7 +227,7 @@
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brass-deep);
+  color: #34309e;
   margin-bottom: 14px;
 }
 
@@ -308,6 +308,7 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
 }
 
 /* focus ring for keyboard users */
@@ -457,16 +458,20 @@
 
 /* ---------- Contact panel ---------- */
 .mp-contact-panel {
-  flex: 1;
   display: flex;
-  min-width: 260px;
-  max-width: none;
+  min-width: clamp(100px, 8vw, 100px);
+  max-width: clamp(200px, 27vw, 280px);
+}
+
+.mp-contact-panel.is-active {
+  max-width: clamp(360px, 34vw, 390px);
 }
 
 .mp-contact-panel .mp-panel-inner {
   padding: 26px 24px;
   height: 100%;
   flex: 1;
+  min-width: 0;
 }
 
 .mp-contact-title {
@@ -487,6 +492,7 @@
   flex: 1;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .mp-contact-row {
@@ -494,6 +500,7 @@
   align-items: center;
   gap: 12px;
   width: 100%;
+  min-width: 0;
   text-align: left;
   padding: 10px 12px;
   background: #f8f9fc;
@@ -748,51 +755,22 @@
 }
 
 .mp-gallery-dot {
+  display: inline-block;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   padding: 0;
   border: none;
   background: #d8dae2;
-  cursor: pointer;
   transition:
     background 0.25s var(--ease),
     width 0.25s var(--ease);
 }
 
 .mp-gallery-dot.is-current {
-  position: relative;
   width: 22px;
   border-radius: 4px;
   background: #e2e4ee;
-  overflow: hidden;
-}
-
-.mp-gallery-dot-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--accent-line);
-  transform-origin: left center;
-  transform: scaleX(0);
-  animation: mpDotFill 1500ms linear forwards;
-}
-
-@keyframes mpDotFill {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mp-gallery-dot-fill {
-    animation: none;
-    transform: scaleX(1);
-  }
-}
-
-.mp-gallery-dot:focus-visible {
-  outline: 2px solid var(--sapphire);
-  outline-offset: 2px;
 }
 
 /* ---------- Gallery scroll hint ----------
@@ -942,7 +920,8 @@
     transform: none;
   }
 
-  .mp-contact-panel {
+  .mp-contact-panel,
+  .mp-contact-panel.is-active {
     max-width: none;
   }
 

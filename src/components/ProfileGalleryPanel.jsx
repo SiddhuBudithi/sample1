@@ -1,7 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
-const AUTOPLAY_MS = 1500;
-
 /**
  * ProfileGalleryPanel
  *
@@ -13,12 +11,9 @@ const AUTOPLAY_MS = 1500;
  * than sliding a strip of thumbnails, so it reads as a considered detail
  * rather than an off-the-shelf carousel.
  *
- * Plays on its own every 1.5s like a slideshow. The prev/next controls
- * (plus dots, swipe, and arrow keys) still work for manual browsing, and
- * any manual move resets the autoplay clock. Autoplay only stops itself
- * when the tab is in the background or the person's OS asks for reduced
- * motion — it does not pause on hover/focus, so it never looks "stuck"
- * just because the cursor happens to be resting over the gallery.
+ * Purely manual — the prev/next buttons are the only way to move between
+ * images. Dots are indicator-only (not clickable), and there's no swipe,
+ * keyboard, or autoplay navigation.
  *
  * @param {{src: string, alt: string, caption?: string}[]} images
  */
@@ -27,10 +22,7 @@ const ProfileGalleryPanel = React.forwardRef(function ProfileGalleryPanel(
   forwardedRef,
 ) {
   const [active, setActive] = useState(0);
-  const [isReducedMotion, setIsReducedMotion] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
   const [spreadScale, setSpreadScale] = useState(1);
-  const touchRef = useRef(null);
   const stageRef = useRef(null);
   const count = images.length;
 
@@ -50,25 +42,6 @@ const ProfileGalleryPanel = React.forwardRef(function ProfileGalleryPanel(
     return () => ro.disconnect();
   }, []);
 
-  // Respect "prefers-reduced-motion" — don't force motion on people who
-  // asked their system not to auto-advance content for them.
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setIsReducedMotion(mq.matches);
-    const onChange = (e) => setIsReducedMotion(e.matches);
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
-  }, []);
-
-  // Pause while the browser tab isn't visible, so it doesn't silently
-  // rack up transitions (or jump several frames) in the background.
-  useEffect(() => {
-    const onVisibility = () => setIsHidden(document.hidden);
-    onVisibility();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, []);
-
   const goTo = useCallback(
     (index) => {
       if (count === 0) return;
@@ -79,53 +52,6 @@ const ProfileGalleryPanel = React.forwardRef(function ProfileGalleryPanel(
 
   const goPrev = useCallback(() => goTo(active - 1), [active, goTo]);
   const goNext = useCallback(() => goTo(active + 1), [active, goTo]);
-
-  const isPaused = isReducedMotion || isHidden || count <= 1;
-
-  // A single self-perpetuating timer rather than one that's torn down and
-  // rebuilt on every tick: it reads `active`/`count` through a ref so the
-  // interval itself is only created/cleared when play state actually
-  // changes (mount, tab visibility, reduced-motion, or manual navigation),
-  // which is what keeps this from silently dying after a few cycles.
-  const tickRef = useRef(() => {});
-  tickRef.current = () => setActive((a) => (a + 1) % count);
-
-  useEffect(() => {
-    if (isPaused) return undefined;
-    const id = window.setInterval(() => tickRef.current(), AUTOPLAY_MS);
-    return () => window.clearInterval(id);
-    // Re-arm on manual navigation (active) so the next auto-advance is
-    // always a full interval after the most recent move.
-  }, [active, isPaused]);
-
-  const onKeyDown = useCallback(
-    (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        goPrev();
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        goNext();
-      }
-    },
-    [goPrev, goNext],
-  );
-
-  const onTouchStart = useCallback((e) => {
-    touchRef.current = e.touches[0].clientX;
-  }, []);
-
-  const onTouchEnd = useCallback(
-    (e) => {
-      if (touchRef.current == null) return;
-      const delta = e.changedTouches[0].clientX - touchRef.current;
-      touchRef.current = null;
-      if (Math.abs(delta) < 40) return;
-      if (delta < 0) goNext();
-      else goPrev();
-    },
-    [goNext, goPrev],
-  );
 
   if (count === 0) return null;
 
@@ -174,7 +100,6 @@ const ProfileGalleryPanel = React.forwardRef(function ProfileGalleryPanel(
       className="mp-gallery-panel"
       aria-roledescription="carousel"
       aria-label="Gallery"
-      onKeyDown={onKeyDown}
     >
       <div className="mp-gallery-heading">
         <h2 className="mp-gallery-title">Gallery</h2>
@@ -184,12 +109,7 @@ const ProfileGalleryPanel = React.forwardRef(function ProfileGalleryPanel(
         </span>
       </div>
 
-      <div
-        className="mp-gallery-stage"
-        ref={stageRef}
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-      >
+      <div className="mp-gallery-stage" ref={stageRef}>
         <div className="mp-gallery-track">
           {images.map((img, i) => {
             const offset = offsetOf(i);
@@ -199,7 +119,6 @@ const ProfileGalleryPanel = React.forwardRef(function ProfileGalleryPanel(
                 key={img.src + i}
                 className={`mp-gallery-slide${isCurrent ? " is-current" : ""}`}
                 style={slideStyle(offset)}
-                onClick={() => !isCurrent && goTo(i)}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${count}`}
@@ -240,22 +159,16 @@ const ProfileGalleryPanel = React.forwardRef(function ProfileGalleryPanel(
         <div
           className="mp-gallery-dots"
           role="tablist"
-          aria-label="Select image"
+          aria-label="Image position"
         >
           {images.map((img, i) => (
-            <button
+            <span
               key={img.src + i}
-              type="button"
               role="tab"
               aria-selected={i === active}
-              aria-label={`Go to image ${i + 1}`}
+              aria-label={`Image ${i + 1} of ${count}`}
               className={`mp-gallery-dot${i === active ? " is-current" : ""}`}
-              onClick={() => goTo(i)}
-            >
-              {i === active && !isPaused && (
-                <span key={active} className="mp-gallery-dot-fill" />
-              )}
-            </button>
+            />
           ))}
         </div>
 
